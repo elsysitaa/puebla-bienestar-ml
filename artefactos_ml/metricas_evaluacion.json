@@ -1,0 +1,78 @@
+{
+  "accuracy": 0.9729,
+  "f1_macro": 0.971,
+  "rf_f1_macro": 0.9597,
+  "xgb_f1_macro": 0.971,
+  "mejores_hiperparametros": {
+    "learning_rate": 0.1,
+    "max_depth": 6,
+    "n_estimators": 200
+  },
+  "matriz_confusion": [
+    [
+      311,
+      4,
+      0
+    ],
+    [
+      6,
+      237,
+      2
+    ],
+    [
+      0,
+      7,
+      133
+    ]
+  ],
+  "reporte_clases": {
+    "Bajo (0)": {
+      "precision": 0.9810725552050473,
+      "recall": 0.9873015873015873,
+      "f1-score": 0.9841772151898734,
+      "support": 315.0
+    },
+    "Moderado (1)": {
+      "precision": 0.9556451612903226,
+      "recall": 0.9673469387755103,
+      "f1-score": 0.9614604462474645,
+      "support": 245.0
+    },
+    "Crítico (2)": {
+      "precision": 0.9851851851851852,
+      "recall": 0.95,
+      "f1-score": 0.9672727272727273,
+      "support": 140.0
+    },
+    "accuracy": 0.9728571428571429,
+    "macro avg": {
+      "precision": 0.9739676338935185,
+      "recall": 0.9682161753590325,
+      "f1-score": 0.9709701295700217,
+      "support": 700.0
+    },
+    "weighted avg": {
+      "precision": 0.9729954933309211,
+      "recall": 0.9728571428571429,
+      "f1-score": 0.972845448476601,
+      "support": 700.0
+    }
+  },
+  "importancia_variables": {
+    "nlp_score_desesperanza": 0.5024,
+    "voz_ratio_pausas": 0.1306,
+    "actividad_madrugada": 0.1073,
+    "indice_aislamiento_digital": 0.085,
+    "voz_pitch_std_hz": 0.0529,
+    "indice_agudeza_ruptura": 0.0209,
+    "personas_apoyo_presencial": 0.0176,
+    "semanas_desde_ruptura": 0.0129,
+    "tasa_salud_mental_10k": 0.0124,
+    "edad": 0.0122,
+    "tasa_divorcios_1k": 0.0111,
+    "horas_redes_dia": 0.0107,
+    "voz_energia_rms": 0.0106,
+    "tasa_terceros_espacios_10k": 0.0077,
+    "es_divorcio_convivencia": 0.0057
+  }
+}

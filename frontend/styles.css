@@ -1,0 +1,541 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+    color-scheme: light !important;
+}
+
+html, body, [class*="css"], div[data-testid="stDialog"] *, button, input, textarea, select {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: #0F293A !important;
+}
+
+/* Fondo general Merino suave */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+    background-color: #F5EEDD !important;
+}
+
+.block-container {
+    max-width: 1160px;
+    padding-top: 1.5rem !important;
+    padding-bottom: 2.5rem !important;
+}
+
+/* Modal inicial sin negritas */
+div[role="dialog"], div[data-testid="stDialog"] > div {
+    background-color: #FFFFFF !important;
+    color: #0F293A !important;
+    border: 1px solid #DCE7EE !important;
+    border-radius: 24px !important;
+    box-shadow: 0 24px 48px rgba(22, 88, 123, 0.16) !important;
+}
+
+div[data-testid="stDialog"] * {
+    font-weight: 400 !important;
+}
+
+.modal-aviso-box {
+    text-align: center;
+    padding: 0.3rem 0.5rem 0.9rem 0.5rem;
+    background-color: #FFFFFF;
+}
+
+.modal-aviso-icono {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #84B3CE;
+    color: #FFFFFF !important;
+    font-size: 2rem;
+    line-height: 60px;
+    margin: 0 auto 1.1rem auto;
+    box-shadow: 0 4px 12px rgba(132, 179, 206, 0.4);
+}
+
+.modal-aviso-subtitulo {
+    font-size: 1.12rem;
+    color: #16587B !important;
+    margin-bottom: 0.7rem;
+    line-height: 1.45;
+}
+
+.modal-aviso-texto {
+    font-size: 0.96rem;
+    color: #334E5E !important;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+}
+
+/* Hero Banner Venice Blue + Rock Blue */
+.hero-portal {
+    background: linear-gradient(135deg, #0E3D56 0%, #16587B 60%, #246D93 100%);
+    border-radius: 24px;
+    padding: 2.2rem 2.5rem 2.6rem 2.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 14px 32px rgba(22, 88, 123, 0.20);
+    color: #F5EEDD !important;
+}
+
+.hero-portal * {
+    color: #F5EEDD !important;
+}
+
+.hero-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.6rem;
+    border-bottom: 1px solid rgba(245, 238, 221, 0.22);
+    margin-bottom: 2rem;
+}
+
+.hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.hero-brand-divider {
+    opacity: 0.45;
+    font-weight: 400;
+}
+
+.hero-brand-sub {
+    font-size: 0.85rem;
+    font-weight: 400;
+    opacity: 0.92;
+}
+
+.hero-contact {
+    font-size: 0.86rem;
+    opacity: 0.95;
+}
+
+.hero-center {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: 2.15rem;
+    font-weight: 600;
+    margin: 0 0 0.65rem 0;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.hero-subtitle {
+    font-size: 0.98rem;
+    font-style: italic;
+    opacity: 0.92;
+    margin: 0 0 1.2rem 0;
+    line-height: 1.55;
+}
+
+.hero-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.hero-tag-pill {
+    background-color: rgba(132, 179, 206, 0.22);
+    border: 1px solid rgba(132, 179, 206, 0.45);
+    padding: 0.28rem 0.85rem;
+    border-radius: 999px;
+}
+
+/* Cuadricula de tarjetas con iconos */
+.feature-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E7E4;
+    border-radius: 20px;
+    padding: 1.65rem 1.35rem;
+    text-align: center;
+    transition: all 0.22s ease;
+    box-shadow: 0 4px 14px rgba(22, 88, 123, 0.04);
+    height: 100%;
+    margin-bottom: 0.85rem;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(22, 88, 123, 0.12);
+    border-color: #84B3CE;
+}
+
+.feature-icon-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background-color: #EBF3F8;
+    color: #16587B !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem auto;
+}
+
+.feature-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #16587B !important;
+    margin-bottom: 0.45rem;
+}
+
+.feature-desc {
+    font-size: 0.86rem;
+    color: #466070 !important;
+    line-height: 1.5;
+}
+
+/* Contenedores Bento */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E6E2 !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 20px rgba(22, 88, 123, 0.04) !important;
+    padding: 0.55rem !important;
+}
+
+/* Botones principales, secundarios y de envio de formulario en capsula Venice Blue */
+.stButton > button[kind="primary"],
+div[data-testid="stFormSubmitButton"] > button,
+div[data-testid="stFormSubmitButton"] > button[kind="primaryFormSubmit"] {
+    background-color: #16587B !important;
+    color: #F5EEDD !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 0.72rem 1.6rem !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    box-shadow: 0 6px 16px rgba(22, 88, 123, 0.25) !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.stButton > button[kind="primary"] *,
+div[data-testid="stFormSubmitButton"] > button *,
+div[data-testid="stFormSubmitButton"] > button p {
+    color: #F5EEDD !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+div[data-testid="stFormSubmitButton"] > button:hover {
+    background-color: #0E3D56 !important;
+    color: #F5EEDD !important;
+}
+
+.stButton > button[kind="secondary"] {
+    background-color: #FFFFFF !important;
+    color: #16587B !important;
+    border: 1px solid #B6D0DF !important;
+    border-radius: 999px !important;
+    padding: 0.5rem 1.25rem !important;
+    font-weight: 500 !important;
+}
+.stButton > button[kind="secondary"] p {
+    color: #16587B !important;
+}
+.stButton > button[kind="secondary"]:hover {
+    background-color: #EBF3F8 !important;
+    border-color: #16587B !important;
+}
+
+/* Navegacion en pildora Venice Blue (st.segmented_control) */
+[data-testid="stButtonGroup"] {
+    background-color: #FFFFFF !important;
+    padding: 0.35rem 0.5rem !important;
+    border-radius: 999px !important;
+    border: 1px solid #DCE5EA !important;
+    width: fit-content !important;
+    margin: 0 auto 1.5rem auto !important;
+    box-shadow: 0 4px 12px rgba(22, 88, 123, 0.05) !important;
+}
+
+[data-testid="stButtonGroup"] button {
+    border-radius: 999px !important;
+    border: none !important;
+    background-color: transparent !important;
+    color: #466070 !important;
+    padding: 0.45rem 1.25rem !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+}
+
+[data-testid="stButtonGroup"] button:hover {
+    background-color: #EBF3F8 !important;
+    color: #16587B !important;
+}
+
+[data-testid="stButtonGroup"] button[aria-checked="true"],
+[data-testid="stButtonGroup"] button[aria-pressed="true"],
+[data-testid="stButtonGroup"] button[kind="segmented_controlActive"] {
+    background-color: #16587B !important;
+    border-color: #16587B !important;
+    color: #F5EEDD !important;
+}
+
+[data-testid="stButtonGroup"] button[aria-checked="true"] *,
+[data-testid="stButtonGroup"] button[aria-pressed="true"] *,
+[data-testid="stButtonGroup"] button[kind="segmented_controlActive"] * {
+    color: #F5EEDD !important;
+}
+
+/* Inputs y Selectbox redondeados */
+input, textarea, [data-baseweb="input"], [data-baseweb="textarea"], [data-baseweb="base-input"], [data-baseweb="select"] > div {
+    background-color: #FAF6EE !important;
+    color: #0F293A !important;
+    -webkit-text-fill-color: #0F293A !important;
+    border-radius: 14px !important;
+    border-color: #D4DFE5 !important;
+}
+
+/* Tarjeta destacada Venice Blue */
+.bento-accent-card {
+    background: linear-gradient(145deg, #16587B 0%, #0E3D56 100%);
+    color: #F5EEDD !important;
+    border-radius: 22px;
+    padding: 1.55rem 1.7rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 10px 24px rgba(22, 88, 123, 0.20);
+}
+.bento-accent-card * {
+    color: #F5EEDD !important;
+}
+.badge-amber {
+    display: inline-block;
+    background-color: #84B3CE;
+    color: #0B2A3C !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.28rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+}
+
+/* Mini tarjetas Bento */
+.bento-mini {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E6E2;
+    border-radius: 20px;
+    padding: 1.2rem 1.35rem;
+    box-shadow: 0 4px 12px rgba(22, 88, 123, 0.04);
+    height: 100%;
+}
+.bento-mini-yellow {
+    background: linear-gradient(135deg, #DCEBF3 0%, #BBD6E6 100%);
+    border: 1px solid #84B3CE;
+    border-radius: 20px;
+    padding: 1.2rem 1.35rem;
+    height: 100%;
+}
+.mini-label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #466070 !important;
+    margin-bottom: 0.3rem;
+}
+.mini-value {
+    font-size: 1.32rem;
+    font-weight: 600;
+    color: #16587B !important;
+    margin-bottom: 0.2rem;
+}
+.mini-sub {
+    font-size: 0.84rem;
+    color: #334E5E !important;
+}
+
+/* Barras de progreso */
+.prog-row {
+    margin-bottom: 0.85rem;
+}
+.prog-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #1E3A4C !important;
+    margin-bottom: 0.3rem;
+}
+.prog-track {
+    width: 100%;
+    height: 9px;
+    background-color: #E8EFF3;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.prog-fill-terracota {
+    height: 100%;
+    background-color: #16587B;
+    border-radius: 999px;
+}
+.prog-fill-amber {
+    height: 100%;
+    background-color: #84B3CE;
+    border-radius: 999px;
+}
+
+/* Tarjetas de lugares */
+.place-pill-card {
+    background-color: #FAF6EE;
+    border: 1px solid #DCE5EA;
+    border-radius: 16px;
+    padding: 0.85rem 1.05rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.91rem;
+    color: #0F293A !important;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+.dot-terracota {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #16587B;
+    flex-shrink: 0;
+    margin-top: 0.35rem;
+}
+.dot-amber {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #84B3CE;
+    flex-shrink: 0;
+    margin-top: 0.35rem;
+}
+
+/* Caja de cita Merino + Rock Blue */
+.quote-pill-box {
+    background-color: #EBF3F8;
+    border: 1px solid #B6D0DF;
+    border-radius: 18px;
+    padding: 1rem 1.25rem;
+    font-size: 0.94rem;
+    font-style: italic;
+    color: #16587B !important;
+    margin-bottom: 1rem;
+}
+
+/* Banner de ayuda y Footer estructurado */
+.cta-banner {
+    background-color: #E6F0F6;
+    border: 1px solid #84B3CE;
+    border-radius: 20px;
+    padding: 1.4rem 1.8rem;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.portal-footer {
+    margin-top: 1.5rem;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E6E2;
+    border-radius: 22px;
+    padding: 1.8rem 2rem 1.3rem 2rem;
+    font-size: 0.85rem;
+    color: #466070 !important;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    padding-bottom: 1.3rem;
+    border-bottom: 1px solid #E8EFF3;
+}
+
+.footer-col-title {
+    font-weight: 600;
+    color: #16587B !important;
+    margin-bottom: 0.55rem;
+    font-size: 0.9rem;
+}
+
+.footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.8;
+}
+
+.footer-bottom {
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: #5C7686 !important;
+}
+
+/* Limpieza de elementos nativos de Streamlit */
+[data-testid="stHeaderActionElements"],
+.stMarkdown a[href^="#"],
+div[data-testid="InputInstructions"] {
+    display: none !important;
+}
+
+textarea {
+    resize: none !important;
+}
+
+/* Casillas de verificacion (st.checkbox - Streamlit 1.38+) en Venice Blue */
+input[type="checkbox"] {
+    accent-color: #16587B !important;
+}
+
+[data-testid="stCheckbox"] label > span:first-child {
+    border-color: #16587B !important;
+}
+
+[data-testid="stCheckbox"] label:has(input:checked) > span:first-child,
+[data-testid="stCheckbox"] label:has(input:checked) [data-baseweb="checkbox"] > span,
+[data-testid="stCheckbox"] label:has(input:checked) [data-baseweb="checkbox"] > div,
+[data-testid="stCheckbox"] [style*="189, 64, 67"],
+[data-testid="stCheckbox"] [style*="255, 75, 75"] {
+    background-color: #16587B !important;
+    border-color: #16587B !important;
+}
+
+[data-testid="stCheckbox"] label input:focus + span,
+[data-testid="stCheckbox"] [data-baseweb="checkbox"] input:focus + div {
+    box-shadow: 0 0 0 0.2rem rgba(22, 88, 123, 0.25) !important;
+}
+
+[data-testid="stCheckbox"] label:has(input:checked) svg,
+[data-testid="stCheckbox"] label:has(input:checked) svg path {
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+/* Barra de desplazamiento estilizada para el chat con Calma */
+[data-testid="stVerticalBlockBorderWrapper"] div[style*="overflow"]::-webkit-scrollbar {
+    width: 6px;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] div[style*="overflow"]::-webkit-scrollbar-track {
+    background: #F5EEDD;
+    border-radius: 999px;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] div[style*="overflow"]::-webkit-scrollbar-thumb {
+    background: #84B3CE;
+    border-radius: 999px;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] div[style*="overflow"]::-webkit-scrollbar-thumb:hover {
+    background: #16587B;
+}

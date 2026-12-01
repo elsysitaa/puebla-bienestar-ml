@@ -1,0 +1,53 @@
+﻿# Entornos virtuales de Python
+venv/
+.venv/
+env/
+ENV/
+
+# Variables de entorno y secretos (NUNCA subir .env con claves reales)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Cache y compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Bases de datos locales y registros de prueba
+*.db
+*.sqlite
+*.sqlite3
+
+# Archivos temporales de audio
+*.wav
+*.ogg
+*.flac
+*.mp3
+
+# IDEs y sistema operativo
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
