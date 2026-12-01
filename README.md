@@ -1,10 +1,13 @@
 Espacio de Calma · Puebla
 Plataforma Multimodal de Prevención de Aislamiento y Riesgo Emocional Post-Ruptura
 
+Aplicación desplegada en la nube (AWS EC2): http://44.219.88.249:8501
+
 Espacio de Calma · Puebla es una aplicación web educativa y preventiva diseñada para orientar a personas que atraviesan procesos de duelo o separación afectiva en municipios del estado de Puebla, México. El sistema combina Machine Learning supervisado (`XGBoost`), procesamiento acústico de voz (`Librosa`), análisis semántico contextual con IA Generativa (`Gemini`) y datos territoriales oficiales (`INEGI / DENUE / SSEP / DIF`), conectando a cada persona con espacios reales de convivencia y atención psicológica en su municipio.
 
-Aviso de alcance: Esta herramienta tiene fines exclusivamente educativos, comunitarios y de orientación preventiva.No sustituye una valoración médica ni psicológica profesional. En caso de emergencia emocional en México, comunícate de forma gratuita y confidencial las 24 horas a la Línea de la Vida: 800 911 2000.
+Aviso de alcance: Esta herramienta tiene fines exclusivamente educativos, comunitarios y de orientación preventiva. No sustituye una valoración médica ni psicológica profesional. En caso de emergencia emocional en México, comunícate de forma gratuita y confidencial las 24 horas a la Línea de la Vida: 800 911 2000.
 
+---
 Arquitectura Híbrida del Sistema
 
 El proyecto implementa una arquitectura desacoplada cliente-servidor con enfoque multimodal y guardrails de seguridad clínica:
