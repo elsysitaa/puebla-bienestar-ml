@@ -1,12 +1,14 @@
 from pathlib import Path
 import streamlit as st
 
+# Banco de frases motivacionales mostradas en encabezado, resultados y pie de página
 FRASES_ALIENTO = [
     "“La felicidad puede hallarse hasta en los más oscuros momentos, si somos capaces de usar bien la luz.”",
     "“Es importante luchar y luchar de nuevo, y seguir luchando, porque solo así se puede mantener a raya el mal, aunque nunca llegue a erradicarse del todo.”",
     "“Este dolor es parte del ser humano. El hecho de que puedas sentir un dolor como este es tu mayor fortaleza.”",
 ]
 
+# Gráficos vectoriales (SVG) embebidos: cargan al instante sin depender de librerías de iconos externas
 ICONOS_SVG = {
     "voz": '<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>',
     "mapa": '<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
@@ -17,11 +19,13 @@ ICONOS_SVG = {
 }
 
 
+# Inyección de hoja de estilos CSS externa para personalizar colores, bordes y tipografía de Streamlit
 def inyectar_estilos(ruta_css: Path):
     if ruta_css.exists():
         st.markdown(f"<style>{ruta_css.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 
 
+# Renderizado del aviso legal/ético: aclara que es un sitio preventivo y da la Línea de la Vida
 def render_modal_aviso():
     st.markdown(
         """
@@ -39,6 +43,7 @@ def render_modal_aviso():
     )
 
 
+# Cabecera principal (Hero Banner) con título, subtítulo dinámico y etiquetas de alcance
 def render_hero_portal(frase: str):
     st.markdown(
         f"""
@@ -68,6 +73,7 @@ def render_hero_portal(frase: str):
     )
 
 
+# Cuadrícula de 6 tarjetas (2 filas x 3 columnas) que explica la arquitectura en "¿Cómo funciona?"
 def render_grid_pilares():
     pilares = [
         ("voz", "Escucha multimodal", "Combina el tono de tu nota de voz y tus palabras escritas sin cuestionarios invasivos."),
@@ -105,6 +111,7 @@ def render_grid_pilares():
             )
 
 
+# Tarjeta principal de resultado: muestra la etiqueta de riesgo, folio y recomendación personalizada
 def render_tarjeta_destacada(badge: str, titulo: str, mensaje: str):
     st.markdown(
         f"""
@@ -122,10 +129,12 @@ def render_tarjeta_destacada(badge: str, titulo: str, mensaje: str):
     )
 
 
+# Contenedor tipo píldora para frases de acompañamiento emocional
 def render_cita(frase: str):
     st.markdown(f'<div class="quote-pill-box">{frase}</div>', unsafe_allow_html=True)
 
 
+# Tarjeta de directorio local: diferencia visualmente espacios de convivencia vs. atención psicológica
 def render_tarjeta_lugar(item: dict, tipo: str = "convivencia"):
     dot_class = "dot-terracota" if tipo == "convivencia" else "dot-amber"
     st.markdown(
@@ -136,6 +145,7 @@ def render_tarjeta_lugar(item: dict, tipo: str = "convivencia"):
     )
 
 
+# Barras de progreso HTML para visualizar los 3 biomarcadores clave (NLP, pausas de voz y apoyo presencial)
 def render_señales_detectadas(nlp_pct: int, pausa_pct: int, apoyo_pct: int):
     st.markdown(
         f"""
@@ -161,6 +171,7 @@ def render_señales_detectadas(nlp_pct: int, pausa_pct: int, apoyo_pct: int):
     )
 
 
+# Tarjeta compacta de indicador clave (KPI estilo Bento Grid) para métricas del modelo y municipios
 def render_kpi_bento(etiqueta: str, valor: str, subtitulo: str, amarillo: bool = False):
     clase = "bento-mini-yellow" if amarillo else "bento-mini"
     st.markdown(
@@ -175,6 +186,7 @@ def render_kpi_bento(etiqueta: str, valor: str, subtitulo: str, amarillo: bool =
     )
 
 
+# Pie de página institucional con banner de emergencia, créditos de fuentes oficiales (INEGI/DENUE/SSEP)
 def render_footer_portal(frase: str):
     st.markdown(
         f"""

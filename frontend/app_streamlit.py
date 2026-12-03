@@ -1,11 +1,12 @@
 ﻿from pathlib import Path
-import requests
+import requests  # Cliente HTTP para comunicarse con el Backend (FastAPI)
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
 
+# Importa componentes visuales reutilizables (tarjetas, estilos, encabezados)
 from components import (
     FRASES_ALIENTO,
     inyectar_estilos,
@@ -20,30 +21,35 @@ from components import (
     render_tarjeta_lugar,
 )
 
+# Dirección interna donde escucha el servidor FastAPI
 API_URL = "http://127.0.0.1:8000"
 CSS_PATH = Path(__file__).parent / "styles.css"
 
+# Configuración inicial de la página web (ancho completo, menú lateral oculto)
 st.set_page_config(
     page_title="Espacio de Calma · Puebla",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
-inyectar_estilos(CSS_PATH)
+inyectar_estilos(CSS_PATH)  # Aplica hoja de estilos CSS personalizada
 
 
+# Ventana emergente (Modal) de aviso ético y líneas de ayuda 24/7
 @st.dialog("¿Necesitas ayuda?", width="small")
 def mostrar_aviso_informativo():
     render_modal_aviso()
     if st.button("Entendido, continuar al sitio educativo", type="primary", use_container_width=True):
-        st.session_state["aviso_visto"] = True
+        st.session_state["aviso_visto"] = True  # Guarda en sesión que ya aceptó el aviso
         st.rerun()
 
 
+# Muestra el aviso solo la primera vez que el usuario entra
 if "aviso_visto" not in st.session_state:
     mostrar_aviso_informativo()
 
 
+# --- FUNCIONES DE CONSULTA CON CACHÉ (Evitan saturar el backend cada clic) ---
 @st.cache_data(ttl=60)
 def cargar_municipios():
     resp = requests.get(f"{API_URL}/api/municipios", timeout=10)
@@ -65,6 +71,7 @@ def cargar_metricas_modelo():
     return resp.json()
 
 
+# Sanitización de entradas numéricas: evita errores si escriben letras o números fuera de rango
 def parse_numero(texto: str, minimo: float, maximo: float, defecto: float) -> float:
     try:
         val = float(texto.strip().replace(",", "."))
@@ -73,6 +80,7 @@ def parse_numero(texto: str, minimo: float, maximo: float, defecto: float) -> fl
         return defecto
 
 
+# Healthcheck inicial: verifica que FastAPI esté encendido antes de pintar la app
 try:
     health = requests.get(f"{API_URL}/api/health", timeout=10).json()
     municipios_data = cargar_municipios()
@@ -85,7 +93,7 @@ except Exception as err:
     st.stop()
 
 
-# ================= HERO PORTAL =================
+# ================= ENCABEZADO Y NAVEGACIÓN =================
 render_hero_portal(FRASES_ALIENTO[0])
 
 c_nav1, c_nav2 = st.columns([4.2, 1.1])
@@ -93,6 +101,7 @@ with c_nav2:
     if st.button("Aviso y líneas 24/7", use_container_width=True):
         mostrar_aviso_informativo()
 
+# Control de pestañas superiores (Single Page Application)
 seccion = st.segmented_control(
     "Navegación",
     options=[
@@ -106,16 +115,18 @@ seccion = st.segmented_control(
 )
 
 # ---------------------------------------------------------
-# SECCION 1: EVALUACION MULTIMODAL + CHAT CON CALMA (GEMINI)
+# SECCIÓN 1: EVALUACIÓN MULTIMODAL + CHAT CON CALMA (GEMINI)
 # ---------------------------------------------------------
 if seccion == "Mi bienestar hoy":
     col_form, col_res = st.columns([1.15, 1], gap="large")
 
+    # COLUMNA IZQUIERDA: Captura de contexto, texto y voz
     with col_form:
         with st.container(border=True):
             st.markdown("#### Tu contexto y momento actual")
             st.caption("Selecciona tu municipio y escribe tus datos reales con calma.")
 
+            # Mapea nombre legible -> clave INEGI (ej. "Puebla (Clave INEGI 114)" -> 114)
             opciones_mun = {f"{m['municipio']} (Clave INEGI {m['cve_mun']})": m["cve_mun"] for m in municipios_data}
             mun_seleccionado_full = st.selectbox("Municipio de Puebla:", options=list(opciones_mun.keys()), index=0)
             cve_mun = opciones_mun[mun_seleccionado_full]
@@ -151,6 +162,7 @@ if seccion == "Mi bienestar hoy":
                 height=95,
             )
 
+            # Captura de audio desde micrófono web (requiere HTTPS) o archivo local
             audio_grabado = st.audio_input("Graba una nota de voz de 5 a 15 segundos")
             with st.expander("O sube un archivo de audio (.wav, .ogg, .flac)"):
                 audio_subido = st.file_uploader("Archivo de audio", type=["wav", "ogg", "flac"], label_visibility="collapsed")
@@ -158,11 +170,13 @@ if seccion == "Mi bienestar hoy":
             st.write("")
             analizar_btn = st.button("Recibir orientación preventiva", type="primary", use_container_width=True)
 
+    # COLUMNA DERECHA: Resultados del modelo ML, directorio local y chat IA
     with col_res:
         lugares_bd = cargar_lugares_municipio(cve_mun)
         lugares_conv = [x for x in lugares_bd if x["tipo"] == "convivencia"]
         lugares_apoyo = [x for x in lugares_bd if x["tipo"] == "apoyo"]
 
+        # Envío de petición POST multiparte (datos + bytes de audio) al backend FastAPI
         if analizar_btn:
             audio_final = audio_grabado if audio_grabado is not None else audio_subido
 
@@ -194,6 +208,7 @@ if seccion == "Mi bienestar hoy":
 
                 if resp.status_code == 200:
                     res = resp.json()
+                    # Persiste resultado en session_state para que no se borre al usar el chat
                     st.session_state["ultima_evaluacion"] = {
                         "res": res,
                         "municipio": mun_seleccionado,
@@ -205,15 +220,16 @@ if seccion == "Mi bienestar hoy":
                 else:
                     st.error("Hubo un inconveniente al procesar tu solicitud. Intenta de nuevo.")
 
-        # Renderiza el último resultado guardado en sesión (se mantiene visible mientras chateas)
+        # Renderiza el diagnóstico preventivo y biomarcadores si ya existe una evaluación
         eval_guardada = st.session_state.get("ultima_evaluacion")
         if eval_guardada and eval_guardada["municipio"] == mun_seleccionado:
             res = eval_guardada["res"]
-            riesgo_id = res["nivel_riesgo_id"]
+            riesgo_id = res["nivel_riesgo_id"]  # 0: Bajo, 1: Moderado, 2: Crítico
             probs = res["probabilidades"]
             recs_ia = res.get("recomendaciones_inmediatas") or []
             apoyo_eval = eval_guardada["personas_apoyo"]
 
+            # Adapta mensajes empáticos y porcentaje de equilibrio según la clase predicha
             if riesgo_id == 2:
                 titulo_amable = "Es buen momento para pedir acompañamiento cercano"
                 mensaje_respaldo = (
@@ -250,6 +266,7 @@ if seccion == "Mi bienestar hoy":
                 mensaje=mensaje_final,
             )
 
+            # Gráfica de velocímetro (Gauge) + Barras de señales detectadas (NLP, pausas, apoyo)
             g_col1, g_col2 = st.columns([1, 1.15], gap="medium")
             with g_col1:
                 with st.container(border=True):
@@ -288,6 +305,7 @@ if seccion == "Mi bienestar hoy":
                 for item in lugares_apoyo[:2]:
                     render_tarjeta_lugar(item, "apoyo")
         else:
+            # Estado inicial antes de enviar el formulario
             render_tarjeta_destacada(
                 badge="Acompañamiento confidencial",
                 titulo="Tu bienestar importa en cada etapa",
@@ -321,7 +339,7 @@ if seccion == "Mi bienestar hoy":
                 f"Platica libremente sobre cómo te sientes o pide opciones de apoyo en {mun_seleccionado}."
             )
 
-            # Reinicia o actualiza el saludo si el usuario cambia de municipio
+            # Inicializa memoria conversacional por municipio en session_state
             if (
                 "chat_mensajes" not in st.session_state
                 or st.session_state.get("chat_municipio") != mun_seleccionado
@@ -337,7 +355,7 @@ if seccion == "Mi bienestar hoy":
                     }
                 ]
 
-            # Contenedor de altura fija con desplazamiento vertical interno (como un chat normal)
+            # Renderizado de burbujas de chat con desplazamiento interno
             chat_scroll = st.container(height=360, border=False)
             with chat_scroll:
                 for msg in st.session_state["chat_mensajes"]:
@@ -361,10 +379,9 @@ if seccion == "Mi bienestar hoy":
                             """,
                             unsafe_allow_html=True,
                         )
-                # Ancla invisible al final para desplazar el scroll automáticamente al último mensaje
                 st.markdown('<div id="chat-final-ancla"></div>', unsafe_allow_html=True)
 
-            # Script ligero para bajar el scroll del contenedor al último mensaje
+            # Inyección JS para hacer auto-scroll al mensaje más reciente
             components.html(
                 """
                 <script>
@@ -377,7 +394,7 @@ if seccion == "Mi bienestar hoy":
                 height=0,
             )
 
-            # Caja de envío fija debajo del área de mensajes
+            # Formulario de envío de mensaje al endpoint de chat contextualizado
             with st.form("form_chat_calma", clear_on_submit=True):
                 col_in, col_btn = st.columns([4, 1.2])
                 with col_in:
@@ -421,9 +438,10 @@ if seccion == "Mi bienestar hoy":
                 st.rerun()
 
 # ---------------------------------------------------------
-# SECCION 2: DIRECTORIO Y COMPARATIVA EN PUEBLA
+# SECCIÓN 2: DIRECTORIO Y COMPARATIVA TERRITORIAL EN PUEBLA
 # ---------------------------------------------------------
 elif seccion == "Lugares en mi municipio":
+    # Calcula número estimado de espacios por municipio a partir de la tasa por 10k hab.
     df_municipios["espacios_estimados"] = (
         (df_municipios["tasa_terceros_espacios_10k"] * df_municipios["pobtot"]) / 10000
     ).round().astype(int)
@@ -431,6 +449,7 @@ elif seccion == "Lugares en mi municipio":
     mun_menos = df_municipios.sort_values("tasa_terceros_espacios_10k", ascending=True).iloc[0]
     total_esp = int(df_municipios["espacios_estimados"].sum())
 
+    # Tarjetas KPI resumen (Bento Grid)
     b1, b2, b3 = st.columns(3, gap="medium")
     with b1:
         render_kpi_bento("Mayor oferta comunitaria", mun_mas["municipio"], f"{mun_mas['espacios_estimados']} parques, cafés y centros")
@@ -465,6 +484,7 @@ elif seccion == "Lugares en mi municipio":
             for item in apoyo_dir:
                 render_tarjeta_lugar(item, "apoyo")
 
+    # Gráfica comparativa horizontal de tasas territoriales (INEGI/DENUE)
     with st.container(border=True):
         st.markdown("#### Disponibilidad de espacios públicos por cada 10,000 habitantes")
         df_ord_esp = df_municipios.sort_values("tasa_terceros_espacios_10k", ascending=True)
@@ -487,7 +507,7 @@ elif seccion == "Lugares en mi municipio":
         st.plotly_chart(fig_esp, use_container_width=True)
 
 # ---------------------------------------------------------
-# SECCION 3: COMO FUNCIONA EL MODELO EDUCATIVO
+# SECCIÓN 3: EXPLICABILIDAD DEL MODELO (XAI / FEATURE IMPORTANCE)
 # ---------------------------------------------------------
 elif seccion == "¿Cómo funciona?":
     st.markdown("#### Pilares de nuestra plataforma de orientación")
@@ -504,6 +524,7 @@ elif seccion == "¿Cómo funciona?":
         render_kpi_bento("Enfoque multimodal", "Voz + Texto + INEGI", "Sin cuestionarios clínicos invasivos", amarillo=True)
 
     st.write("")
+    # Visualización de importancia de variables del modelo XGBoost entrenado
     with st.container(border=True):
         st.markdown("#### ¿Qué analiza el sistema para orientarte?")
         imp = metricas.get("importancia_variables", {})
@@ -542,7 +563,7 @@ elif seccion == "¿Cómo funciona?":
             st.plotly_chart(fig_imp, use_container_width=True)
 
 # ---------------------------------------------------------
-# SECCION 4: HISTORIAL
+# SECCIÓN 4: HISTORIAL DE EVALUACIONES (AUDITORÍA)
 # ---------------------------------------------------------
 elif seccion == "Historial":
     with st.container(border=True):
@@ -553,6 +574,7 @@ elif seccion == "Historial":
             if st.button("Actualizar", use_container_width=True):
                 st.rerun()
 
+        # Consulta tabla de evaluaciones almacenadas en base de datos
         hist_resp = requests.get(f"{API_URL}/api/historial", timeout=10)
         if hist_resp.status_code == 200:
             datos_hist = hist_resp.json()
